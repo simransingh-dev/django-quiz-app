@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="{% static 'quiz/css/style.css' %}">
+</head>
+<body>
+
+<div class="result-container">
+
+    <h1>Your Result</h1>
+
+    <div class="score-box">
+        <h2>{{ score }} / {{ total }}</h2>
+    </div>
+
+    {% if score == total %}
+        <p>Excellent Work 🎉</p>
+    {% elif score > total|divisibleby:2 %}
+        <p>Good Job 👍</p>
+    {% else %}
+        <p>Keep Practicing 🚀</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}">
+        <button>Play Again</button>
+    </a>
+
+</div>
+
+</body>
+</html>
